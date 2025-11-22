@@ -1,0 +1,354 @@
+/* أساسيات الصفحة والخطوط */
+:root {
+    --primary-color: #007bff; /* أزرق */
+    --success-color: #28a745; /* أخضر */
+    --danger-color: #dc3545; /* أحمر */
+    --bg-light: #f4f7f9;
+    --bg-dark: #343a40;
+    --card-bg: #ffffff;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif; /* استخدام خط عربي حديث */
+}
+
+body {
+    background-color: var(--bg-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* --- أنماط المصادقة (Auth View) --- */
+
+.auth-view {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
+}
+.auth-view.active-view { display: flex; }
+
+.auth-box {
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.logo-area {
+    margin-bottom: 25px;
+    color: var(--primary-color);
+}
+.logo-area i { font-size: 3em; margin-bottom: 10px; }
+.logo-area h2 { font-size: 1.8em; margin: 0; }
+
+.form-toggle {
+    display: flex;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ced4da;
+}
+.form-toggle button {
+    flex-grow: 1;
+    padding: 12px 0;
+    border: none;
+    background-color: #e9ecef;
+    color: var(--bg-dark);
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+.form-toggle button.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.4);
+}
+
+.auth-form { display: none; }
+.auth-form.active-form { display: block; }
+
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 0 10px;
+    background-color: #f8f9fa;
+}
+.input-group i {
+    color: #6c757d;
+    margin-left: 10px;
+}
+.input-group input {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    font-size: 1em;
+    outline: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.login-btn { background-color: var(--primary-color); }
+.login-btn:hover { background-color: #0056b3; box-shadow: 0 4px 10px rgba(0, 123, 255, 0.5); }
+.register-btn { background-color: var(--success-color); }
+.register-btn:hover { background-color: #1e7e34; box-shadow: 0 4px 10px rgba(40, 167, 69, 0.5); }
+
+.auth-message {
+    margin-top: 15px;
+    font-weight: bold;
+    color: var(--danger-color);
+}
+
+/* --- أنماط لوحة التحكم (Dashboard View) --- */
+
+.dashboard-view {
+    display: none; /* يتم عرضه بالـ JavaScript */
+    padding: 0;
+    background-color: var(--bg-light);
+}
+
+.dashboard-header {
+    background-color: var(--bg-dark);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+.dashboard-header h1 {
+    font-size: 1.8em;
+    margin: 0;
+}
+.dashboard-header h1 i {
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+
+.logout-btn {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.logout-btn:hover { background-color: #c82333; }
+
+.dashboard-content {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 900px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* أنماط البطاقات والأقسام */
+.section-card {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.3s;
+}
+.section-card:hover { transform: translateY(-3px); }
+
+.section-card h3 {
+    color: var(--bg-dark);
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.4em;
+}
+.section-card h3 i {
+    color: var(--primary-color);
+    margin-left: 8px;
+}
+
+/* قسم الحساسات */
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+.sensor-card {
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    background-color: var(--bg-light);
+    border: 1px solid #dee2e6;
+}
+.sensor-card i {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+.sensor-card p {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin: 0;
+}
+.data-value {
+    display: block;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--bg-dark);
+    margin-top: 5px;
+}
+.status-danger { color: var(--danger-color); }
+.status-ok { color: var(--success-color); }
+.motion-status i { color: var(--danger-color); } /* لون خاص لحساس الحركة */
+
+/* قسم التحكم اليدوي */
+.control-grid {
+    display: flex;
+    gap: 20px;
+}
+.device-control-card {
+    flex-basis: 50%;
+    background-color: #e9f7ff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid var(--primary-color);
+}
+.device-control-card h4 { color: var(--primary-color); margin: 5px 0 15px 0; font-size: 1.2em; }
+.device-control-card i { font-size: 2.2em; color: var(--primary-color); }
+
+.toggle-btn {
+    padding: 10px 20px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.toggle-btn.on { background-color: var(--success-color); }
+.toggle-btn.off { background-color: var(--danger-color); }
+.toggle-btn.on:hover { background-color: #1e7e34; }
+.toggle-btn.off:hover { background-color: #c82333; }
+
+/* قسم الجدولة والأتمتة */
+.automation-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed #ced4da;
+}
+.automation-setting label i { margin-left: 8px; color: var(--primary-color); }
+
+.schedule-setting {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+.schedule-setting h4 { color: var(--bg-dark); margin-bottom: 10px; font-size: 1.15em; }
+.schedule-times {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.schedule-times label {
+    font-weight: bold;
+    color: #343a40;
+}
+.schedule-times input[type="time"] {
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    width: 40%;
+    font-size: 1em;
+}
+
+/* أسلوب التبديل (Toggle Switch) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--danger-color);
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: var(--success-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}

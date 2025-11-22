@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الذكية - Smart Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+
+        <div id="auth-view" class="auth-view active-view">
+            <div class="auth-box">
+                <div class="logo-area">
+                    <i class="fas fa-microchip"></i>
+                    <h2>نظام الطاقة الذكي</h2>
+                </div>
+                
+                <div class="form-toggle">
+                    <button id="show-login-btn" class="active">تسجيل الدخول</button>
+                    <button id="show-register-btn">إنشاء حساب جديد</button>
+                </div>
+
+                <form id="login-form" class="auth-form active-form">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="البريد الإلكتروني" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="كلمة السر" required>
+                    </div>
+                    <button type="submit" class="submit-btn login-btn"><i class="fas fa-sign-in-alt"></i> دخول</button>
+                    <p class="auth-message" id="login-message"></p>
+                </form>
+
+                <form id="register-form" class="auth-form">
+                    <div class="input-group">
+                        <i class="fas fa-user-circle"></i>
+                        <input type="text" id="register-name" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="register-email" placeholder="البريد الإلكتروني" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="register-password" placeholder="كلمة السر (6+ أحرف)" required>
+                    </div>
+                    <button type="submit" class="submit-btn register-btn"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+                    <p class="auth-message" id="register-message"></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="dashboard-view" class="dashboard-view">
+            <header class="dashboard-header">
+                <h1><i class="fas fa-home"></i> لوحة التحكم الذكية</h1>
+                <button id="logout-btn" class="action-btn logout-btn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+            </header>
+
+            <div class="dashboard-content">
+
+                <section class="section-card sensors-section">
+                    <h3><i class="fas fa-chart-line"></i> قراءات البيئة الحالية</h3>
+                    <div class="sensor-grid">
+                        <div class="sensor-card">
+                            <i class="fas fa-thermometer-half"></i>
+                            <p>الحرارة</p>
+                            <span id="temp-value" class="data-value">25.4 °C</span>
+                        </div>
+                        <div class="sensor-card">
+                            <i class="fas fa-tint"></i>
+                            <p>الرطوبة</p>
+                            <span id="humidity-value" class="data-value">62 %</span>
+                        </div>
+                        <div class="sensor-card motion-status">
+                            <i class="fas fa-running"></i>
+                            <p>الحركة</p>
+                            <span id="motion-value" class="data-value status-ok">لم يتم الكشف</span>
+                        </div>
+                        <div class="sensor-card">
+                            <i class="fas fa-wind"></i>
+                            <p>جودة الهواء</p>
+                            <span id="air-value" class="data-value status-ok">جيدة (380 PPM)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-card control-section">
+                    <h3><i class="fas fa-toggle-on"></i> التحكم اليدوي بالأجهزة</h3>
+                    <div class="control-grid">
+                        <div class="device-control-card light-control">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>الإضاءة</h4>
+                            <div class="control-toggle">
+                                <button id="light-manual-btn" class="toggle-btn off" onclick="toggleDevice('light')">إيقاف</button>
+                            </div>
+                        </div>
+                        <div class="device-control-card fan-control">
+                            <i class="fas fa-fan"></i>
+                            <h4>المروحة</h4>
+                            <div class="control-toggle">
+                                <button id="fan-manual-btn" class="toggle-btn off" onclick="toggleDevice('fan')">إيقاف</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-card automation-section">
+                    <h3><i class="fas fa-clock"></i> الجدولة والأتمتة الذكية</h3>
+
+                    <div class="automation-setting">
+                        <label for="motion-auto"><i class="fas fa-running"></i> التحكم بالإضاءة والمروحة عبر الحركة:</label>
+                        <label class="switch">
+                            <input type="checkbox" id="motion-auto" onchange="toggleAutomationSetting('motion')">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="schedule-setting">
+                        <h4><i class="fas fa-calendar-alt"></i> جدولة الإضاءة</h4>
+                        <div class="schedule-times">
+                            <label>وقت التشغيل:</label>
+                            <input type="time" id="light-on-time" value="06:00" onchange="updateScheduleTime('light', 'on')">
+                            <label>وقت الإيقاف:</label>
+                            <input type="time" id="light-off-time" value="23:00" onchange="updateScheduleTime('light', 'off')">
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-setting">
+                        <h4><i class="fas fa-calendar-alt"></i> جدولة المروحة</h4>
+                        <div class="schedule-times">
+                            <label>وقت التشغيل:</label>
+                            <input type="time" id="fan-on-time" value="09:00" onchange="updateScheduleTime('fan', 'on')">
+                            <label>وقت الإيقاف:</label>
+                            <input type="time" id="fan-off-time" value="20:00" onchange="updateScheduleTime('fan', 'off')">
+                        </div>
+                    </div>
+
+                </section>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
